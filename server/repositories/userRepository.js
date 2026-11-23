@@ -14,9 +14,10 @@ import { hashPassword, isCorrectPassword } from "../util/passwordUtil.js"
 export async function getUser(username, password) {
     const user = users.find((user) => user.username === username);
     if (user) {
-        if (isCorrectPassword(password, user.hashedPassword)) {
-            delete user.hashedPassword;
-            return user;
+        if (await isCorrectPassword(password, user.hashedPassword)) {
+            const returnUser = {...user}
+            delete returnUser.hashedPassword;
+            return returnUser;
         }
         const error = new Error("Wrong password");
         error.status = 401;
@@ -32,9 +33,12 @@ export async function createUser(username, password, email) {
     if (!userAlreadyExists){    
         const user = { username, email };
         user.id = nextId++;
-        user.hashedPassword = hashPassword(password);
+        user.hashedPassword = await hashPassword(password);
         users.push(user);
-        return user;
+
+        const returnUser = {...user}
+        delete returnUser.hashedPassword;
+        return returnUser;
     }
     throw new Error("User Already exists");
 

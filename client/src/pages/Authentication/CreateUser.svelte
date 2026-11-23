@@ -1,21 +1,13 @@
 <script>
-    let { onFlip } = $props();
+    
 
+    let { onFlip, onSignup } = $props();
     let usernameInput = $state("");
     let passwordInput = $state("");
     let emailInput = $state("")
-    async function signup() {
-        const response = await fetch("/api/auth/signup", {
-            method: "POST",
-            headers: {
-                "Content-type": "application/json",
-            },
-            body: JSON.stringify({ username: usernameInput, password: passwordInput, email: emailInput }),
-        });
+   
+    
 
-        const result = await response.json();
-        console.log(result);
-    }
 </script>
 
 <div class="login-card">
@@ -26,7 +18,7 @@
     <input placeholder="Email" type="email" bind:value={emailInput} class="login-input login-size" />
     <input placeholder="Password" type="password" bind:value={passwordInput} class="login-input login-size" />
 
-    <button class="login-button login-size" onclick={signup}>CreateUser</button>
+    <button class="login-button login-size" onclick={() => onSignup(usernameInput, passwordInput, emailInput)}>CreateUser</button>
     <button onclick={onFlip} class="flip-button">Back to login</button>
 </div>
 

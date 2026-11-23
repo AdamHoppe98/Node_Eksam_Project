@@ -6,6 +6,12 @@ app.use(express.json())
 
 const PORT = process.env.PORT ?? 8080;
 
+import cors from 'cors';
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
+
 import helmet from 'helmet';
 app.use(helmet());
 

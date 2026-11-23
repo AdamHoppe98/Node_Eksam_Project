@@ -44,5 +44,12 @@ router.post('/api/auth/signup', authLimiter, async (req, res) => {
     }
 })
 
+router.get('/api/auth/me', (req, res) => {
+    if(!req.session.user) {
+        return res.status(401).send({ errorMessage: "Not logged in" });
+    }
+    res.send({ data: req.session.user });
+})
+
 
 export default router;

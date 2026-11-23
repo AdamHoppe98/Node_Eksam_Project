@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
-    "tailwindcss": "^4.3.3",
-    "toastr": "^2.1.4"
+    "svelte-routing": "^2.13.0",
+    "svelte-sonner": "^1.2.3",
+    "tailwindcss": "^4.3.3"
   }
 }
