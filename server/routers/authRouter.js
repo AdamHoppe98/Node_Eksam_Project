@@ -3,7 +3,7 @@ import { Router } from 'express'
 const router = Router();
 
 
-import { getUser, createUser } from '../repositories/userRepository.js';
+import { getUser, createUser } from '../database/userRepository.js';
 import { authLimiter } from '../middleware/rateLimiter.js';
 import { sendMail } from '../util/mailUtil.js';
 
