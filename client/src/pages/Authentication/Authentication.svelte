@@ -6,7 +6,6 @@
     import { user } from "../../stores/users/usersStore.js";
     import { navigate } from "svelte-routing";
 
-
     // if (response.ok){
     //     toast.success(`Account ${usernameInput} has been created`)
     // } else{
@@ -15,9 +14,10 @@
 
     let flipped = $state(false);
 
-
+    let isLoading = $state(false);
 
     async function handleSignup(username = "", password = "", email = "") {
+        isLoading = true;
         if (
             username.trim() === "" ||
             password.trim() === "" ||
@@ -28,6 +28,7 @@
         }
 
         const response = await auth.signup(username, password, email);
+        isLoading = false;
         if (response.data) {
             toast.success(`Account ${username} has been created`);
             user.set(response.data);
@@ -39,19 +40,16 @@
         toast.error(response.errorMessage);
         return;
     }
-    //     function handleSubmit() {
-    //     $user = { username, password };
-    //     const from = ($location.state && $location.state.from) || "/";
-    //     navigate(from, { replace: true });
-    //   }
 
     async function handleLogin(username = "", password = "") {
+        isLoading = true;
         if (username.trim() === "" || password.trim() === "") {
             toast.error("One or more fields is empty");
             return;
         }
 
         const response = await auth.login(username, password);
+        isLoading = false;
         if (response.data) {
             toast.success(`Login succesful`);
             user.set(response.data);
@@ -72,12 +70,13 @@
 <div class="login-page">
     <div class="flip-card">
         <div class="flip-card-inner" class:flipped>
-            <div class="flip-card-front">
-                <Login onFlip={handleOnFlip} onLogin={handleLogin} />
-            </div>
-            <div class="flip-card-back">
-                <CreateUser onFlip={handleOnFlip} onSignup={handleSignup} />
-            </div>
+                <div class="flip-card-front">
+                    <Login onFlip={handleOnFlip} onLogin={handleLogin} {isLoading} />
+                </div>
+                <div class="flip-card-back">
+                    <CreateUser onFlip={handleOnFlip} onSignup={handleSignup} {isLoading} />
+                </div>
+            
         </div>
     </div>
 </div>
@@ -86,8 +85,8 @@
     .login-page {
         display: flex;
         justify-content: center;
-        align-items: center;
-        min-height: 95vh;
+        align-items: flex-start;
+        padding: 4rem 1rem 2rem;
     }
 
     .flip-card-inner {
@@ -115,8 +114,9 @@
         transform: rotateY(180deg);
     }
     .flip-card {
-        height: 25vw;
-        width: 25vw;
+        width: 24rem;
+        max-width: calc(100vw - 2rem);
+        height: 26rem;
         perspective: 1000px;
     }
 </style>

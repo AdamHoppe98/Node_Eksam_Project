@@ -8,10 +8,12 @@ body {
 
 .login-card {
     display: flex;
-    height: 25vw;
+    height: 100%;
     align-items: center;
     justify-content: center;
-    width: 25vw;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.5rem;
     flex-direction: column;
     background-color: #29e7cd;
     border-radius: 1.5rem;

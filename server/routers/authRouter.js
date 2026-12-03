@@ -23,6 +23,8 @@ router.post('/api/auth/login', authLimiter, async (req, res) => {
 });
 
 router.post('/api/auth/logout', async (req, res) => {
+    console.log("heelo");
+    
     req.session.destroy(() => {
         res.send({ data: "You are now logged out." })
     })

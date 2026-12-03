@@ -1,17 +1,11 @@
 <script>
     import { meals } from "../../stores/meals/mealsStore.js";
     import searchIcon from "../../assets/images/search.svg";
-    let mealList = $state();
+   
+    let { onSearchMeals } = $props();
 
     let searchInput = $state("");
-
-    async function handleSearchMeals(event) {
-        event.preventDefault();
-        if (searchInput.trim() === "") return
-        mealList = await meals.searchMeals(searchInput);
-        searchInput = "";
-        console.log(mealList, "måltider");
-    }
+    
 
 </script>
 
@@ -24,7 +18,7 @@
         </g>
     </svg>
 
-    <form action="" onsubmit={handleSearchMeals}>
+    <form onsubmit={(event) => { event.preventDefault(); onSearchMeals(searchInput); }}>
         <input bind:value={searchInput} placeholder="Search..." class="input" />
     </form>
 </div>
@@ -35,14 +29,20 @@
         line-height: 28px;
         align-items: center;
         position: relative;
-        max-width: 300rem;
-        margin-top: 5rem;
+        width: 100%;
+        max-width: 32rem;
+        margin: 1.5rem auto 0;
+    }
+
+    form {
+        flex: 1;
     }
 
     .input {
         font-family: "Montserrat", sans-serif;
         width: 100%;
-        height: 45px;
+        height: 48px;
+        font-size: 1rem;
         padding-left: 2.5rem;
         box-shadow:
             0 0 0 1.5px #2b2c37,
@@ -67,12 +67,8 @@
             0px 0px 25px -15px #000;
     }
 
-    .input:active {
-        transform: scale(0.95);
-    }
-
     .input:focus {
-        box-shadow: 0 0 0 2.5px #2f303d;
+        box-shadow: 0 0 0 2px #29e7cd;
     }
 
     .search-icon {

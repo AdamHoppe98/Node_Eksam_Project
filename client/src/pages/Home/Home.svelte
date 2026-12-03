@@ -1,6 +1,6 @@
 
 <script>
-    import Authentication from "../Authentication/Authentication.svelte";
+    import Authentication from "../authentication/Authentication.svelte";
     import RandomMeals from "../../components/Meals/RandomMeals.svelte";
     import SearchMeals from "../../components/Meals/SearchMeals.svelte";
 
@@ -9,7 +9,6 @@
 
 <div class="content">
     <h1>HEJ ADAM</h1>
-
 </div>
 
 
@@ -19,5 +18,6 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    color: white;
 }
 </style>
